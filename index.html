@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Unbelieving Believer Movement | From Internal War to Gospel Rest</title>
+    <meta name="description" content="A Spirit-led, Gospel-centered movement helping Christians find rest from the internal war between belief and experience.">
+    <meta name="keywords" content="Christian faith, spiritual growth, Gospel rest, belief and experience, discipleship, spiritual alignment">
+    <meta name="author" content="The Unbelieving Believer Movement">
+    <meta property="og:title" content="The Unbelieving Believer Movement">
+    <meta property="og:description" content="Finding peace between what you know to be true and what you experience daily">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#667eea">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕊️</text></svg>">
+    <link rel="manifest" href="data:application/json,{'name':'Unbelieving Believer Movement','short_name':'UBM','start_url':'/','display':'standalone','theme_color':'%23667eea','background_color':'%23ffffff'}">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        
+        /* Mobile-First Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1rem;
+        }
+        
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2c3e50;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: none;
+        }
+        
+        .mobile-menu {
+            display: block;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #2c3e50;
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .cta-button:hover, .cta-button:active {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+        }
+        
+        /* Mobile-Optimized Hero */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            padding: 2rem 1rem;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+        
+        .hero-content {
+            max-width: 600px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+            font-weight: 300;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+        
+        .hero-description {
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+            animation: fadeInUp 1s ease-out 0.4s both;
+            line-height: 1.5;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+        
+        .btn-primary, .btn-secondary {
+            width: 100%;
+            max-width: 280px;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .btn-primary:hover, .btn-primary:active {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .btn-secondary:hover, .btn-secondary:active {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        /* Mobile-Optimized Sections */
+        .section {
+            padding: 4rem 1rem;
+        }
+        
+        .section:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+        
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            line-height: 1.6;
+        }
+        
+        /* About Cards - Mobile Stack */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .about-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .about-card:hover, .about-card:active {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+        
+        .card-description {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        /* Content Sections - Mobile Stack */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .content-text h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+        }
+        
+        .content-text p {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        
+        .content-image {
+            height: 200px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+        
+        /* Resources Section */
+        .resources {
+            padding: 4rem 1rem;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .resource-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .resource-card:hover, .resource-card:active {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .resource-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .resource-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .resource-description {
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .resource-link {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .resource-link:hover, .resource-link:active {
+            color: #5dade2;
+        }
+        
+        /* Footer - Mobile Optimized */
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 3rem 1rem 1rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #3498db;
+            font-size: 1.1rem;
+        }
+        
+        .footer-section p,
+        .footer-section a {
+            color: #bbb;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            display: block;
+            line-height: 1.5;
+        }
+        
+        .footer-section a:hover, .footer-section a:active {
+            color: #3498db;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 1rem;
+            text-align: center;
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        /* Touch-Friendly Interactions */
+        .touch-target {
+            min-height: 44px;
+            min-width: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Tablet Responsive */
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+                list-style: none;
+                gap: 2rem;
+            }
+            
+            .nav-links a {
+                text-decoration: none;
+                color: #555;
+                font-weight: 500;
+                transition: color 0.3s ease;
+            }
+            
+            .nav-links a:hover {
+                color: #3498db;
+            }
+            
+            .mobile-menu {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .hero-description {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: row;
+                justify-content: center;
+            }
+            
+            .btn-primary, .btn-secondary {
+                width: auto;
+            }
+            
+            .about-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 2rem;
+            }
+            
+            .resources-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+        
+        /* Desktop Responsive */
+        @media (min-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 4rem;
+            }
+            
+            .content-image {
+                height: 300px;
+                margin-bottom: 0;
+            }
+            
+            .section {
+                padding: 6rem 2rem;
+            }
+            
+            .resources {
+                padding: 6rem 2rem;
+            }
+            
+            .footer {
+                padding: 3rem 2rem 1rem;
+            }
+        }
+        
+        /* Performance Optimizations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* PWA Support */
+        @media (display-mode: standalone) {
+            .navbar {
+                padding-top: calc(1rem + env(safe-area-inset-top));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Unbelieving Believer</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#journey">Journey</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#community">Community</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="mobile-menu touch-target">☰</button>
+            <a href="#join" class="cta-button">Join</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>The Unbelieving Believer Movement</h1>
+            <p class="hero-subtitle">From Internal War to Gospel Rest</p>
+            <p class="hero-description">
+                Finding peace between what you know to be true and what you experience daily. 
+                A journey from spiritual struggle to authentic faith-filled living.
+            </p>
+            <div class="hero-buttons">
+                <a href="#about" class="btn-primary">Discover Your Journey</a>
+                <a href="#resources" class="btn-secondary">Explore Resources</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section fade-in">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Understanding the Unbelieving Believer</h2>
+                <p class="section-subtitle">
+                    Many Christians live with tension between theological beliefs 
+                    and lived spiritual experience. You're not alone in this struggle.
+                </p>
+            </div>
+            
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="card-icon">🤝</div>
+                    <h3 class="card-title">The Internal Conflict</h3>
+                    <p class="card-description">
+                        The gap between knowing God's love intellectually and feeling it experientially. 
+                        Between believing in His peace and living in constant worry.
+                    </p>
+                </div>
+                
+                <div class="about-card">
+                    <div class="card-icon">💡</div>
+                    <h3 class="card-title">The Recognition</h3>
+                    <p class="card-description">
+                        Acknowledging this disconnect isn't a lack of faith—it's the first step 
+                        toward authentic spiritual wholeness and Gospel-centered living.
+                    </p>
+                </div>
+                
+                <div class="about-card">
+                    <div class="card-icon">🕊️</div>
+                    <h3 class="card-title">The Resolution</h3>
+                    <p class="card-description">
+                        Through intentional discipleship and community, we bridge the gap between 
+                        belief and experience, finding rest in the finished work of Christ.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Journey Section -->
+    <section id="journey" class="section fade-in">
+        <div class="container">
+            <div class="content-grid">
+                <div class="content-text">
+                    <h2>Your Journey to Spiritual Alignment</h2>
+                    <p>
+                        The Unbelieving Believer Movement isn't about fixing your faith—it's about 
+                        aligning your heart with the truth you already know. We provide a safe space 
+                        to explore the tension between belief and experience.
+                    </p>
+                    <p>
+                        Through biblical teaching, practical discipleship, and authentic community, 
+                        we help you move from internal spiritual warfare to genuine Gospel rest.
+                    </p>
+                    <a href="#resources" class="cta-button">Start Your Journey</a>
+                </div>
+                <div class="content-image">🛤️</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="resources fade-in">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Resources for Your Journey</h2>
+                <p class="section-subtitle">
+                    Carefully crafted materials to guide you from internal conflict to spiritual rest
+                </p>
+            </div>
+            
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">📚</div>
+                    <h3 class="resource-title">Books & Studies</h3>
+                    <p class="resource-description">
+                        Deep theological exploration with practical application for daily life
+                    </p>
+                    <a href="#" class="resource-link">Explore Books →</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">🎙️</div>
+                    <h3 class="resource-title">Podcast Series</h3>
+                    <p class="resource-description">
+                        Weekly conversations about faith, doubt, and finding rest in the Gospel
+                    </p>
+                    <a href="#" class="resource-link">Listen Now →</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">👥</div>
+                    <h3 class="resource-title">Community Groups</h3>
+                    <p class="resource-description">
+                        Connect with others on the same journey in safe, supportive environments
+                    </p>
+                    <a href="#" class="resource-link">Find a Group →</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">🎯</div>
+                    <h3 class="resource-title">Practical Tools</h3>
+                    <p class="resource-description">
+                        Daily practices and resources to help align belief with lived experience
+                    </p>
+                    <a href="#" class="resource-link">Get Tools →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community" class="section fade-in">
+        <div class="container">
+            <div class="content-grid">
+                <div class="content-image">🤝</div>
+                <div class="content-text">
+                    <h2>Join a Community of Honest Faith</h2>
+                    <p>
+                        You don't have to navigate this journey alone. Our community provides a safe 
+                        space for honest conversations about faith, doubt, and the gap between what 
+                        we believe and how we live.
+                    </p>
+                    <p>
+                        Connect with believers who understand the struggle and are committed to 
+                        growing together in authentic discipleship and Gospel-centered living.
+                    </p>
+                    <a href="#join" class="cta-button">Join Our Community</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>The Movement</h3>
+                    <p>A Spirit-led, Gospel-centered initiative helping Christians find alignment between belief and experience.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <a href="#">Books & Studies</a>
+                    <a href="#">Podcast Episodes</a>
+                    <a href="#">Community Groups</a>
+                    <a href="#">Daily Tools</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <a href="mailto:info@unbelievingbeliever.com">Email Newsletter</a>
+                    <a href="#">Social Media</a>
+                    <a href="tel:+1234567890">Contact Us</a>
+                    <a href="#">Support</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <p>Help us reach more believers struggling with the gap between faith and experience.</p>
+                    <a href="#" class="cta-button" style="margin-top: 1rem; display: inline-block;">Partner With Us</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 The Unbelieving Believer Movement. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Performance-optimized JavaScript for mobile
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scrolling with reduced motion support
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Intersection Observer for fade-in animations
+            if ('IntersectionObserver' in window && !prefersReducedMotion) {
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+
+                const observer = new IntersectionObserver(function(entries) {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, observerOptions);
+
+                document.querySelectorAll('.fade-in').forEach(el => {
+                    observer.observe(el);
+                });
+            } else {
+                // Fallback for reduced motion or unsupported browsers
+                document.querySelectorAll('.fade-in').forEach(el => {
+                    el.classList.add('visible');
+                });
+            }
+
+            // Mobile navbar enhancement
+            let lastScrollY = window.scrollY;
+            const navbar = document.querySelector('.navbar');
+            
+            window.addEventListener('scroll', function() {
+                const currentScrollY = window.scrollY;
+                
+                if (currentScrollY > 100) {
+                    navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                    navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+                } else {
+                    navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                    navbar.style.boxShadow = 'none';
+                }
+                
+                // Hide navbar on scroll down, show on scroll up (mobile optimization)
+                if (window.innerWidth <= 768) {
+                    if (currentScrollY > lastScrollY && currentScrollY > 100) {
+                        navbar.style.transform = 'translateY(-100%)';
+                    } else {
+                        navbar.style.transform = 'translateY(0)';
+                    }
+                }
+                
+                lastScrollY = currentScrollY;
+            }, { passive: true });
+
+            // Touch-friendly interactions
+            document.querySelectorAll('.about-card, .resource-card').forEach(card => {
+                card.addEventListener('touchstart', function() {
+                    this.style.transform = 'translateY(-2px) scale(0.98)';
+                }, { passive: true });
+                
+                card.addEventListener('touchend', function() {
+                    this.style.transform = '';
+                }, { passive: true });
+            });
+        });
+
+        // PWA registration (if needed in the future)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                // Can register service worker for offline functionality
+            });
+        }
+    </script>
+</body>
+</html>
